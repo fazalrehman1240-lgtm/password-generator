@@ -1,0 +1,175 @@
+s<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      animation: gradientBG 10s ease infinite alternate;
+    }
+
+    @keyframes gradientBG {
+      0% { background: linear-gradient(135deg, #667eea, #764ba2); }
+      100% { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      text-align: center;
+      width: 350px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 24px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      font-size: 14px;
+      color: #444;
+      text-align: left;
+    }
+
+    input[type="number"] {
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      width: 80px;
+      margin-left: 8px;
+    }
+
+    button {
+      margin: 8px;
+      padding: 10px 15px;
+      border: none;
+      background: #667eea;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #764ba2;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #222;
+      background: #f1f1f9;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+      word-wrap: break-word;
+      animation: fadeResult 0.5s ease;
+    }
+
+    @keyframes fadeResult {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔑 Password Generator</h1>
+    <p class="description">
+      Create a strong and secure password instantly.<br>
+      Choose length and characters, then click <b>Generate</b>.
+    </p>
+    
+    <label>Password Length: 
+      <input type="number" id="length" value="12" min="4" max="50">
+    </label>
+
+    <label><input type="checkbox" id="uppercase" checked> Include Uppercase (A-Z)</label>
+    <label><input type="checkbox" id="lowercase" checked> Include Lowercase (a-z)</label>
+    <label><input type="checkbox" id="numbers" checked> Include Numbers (0-9)</label>
+    <label><input type="checkbox" id="symbols" checked> Include Symbols (!@#$...)</label>
+
+    <button onclick="generatePassword()">Generate</button>
+    <button onclick="copyPassword()">Copy</button>
+
+    <p id="result">Your password will appear here...</p>
+  </div>
+
+  <script>
+    function generatePassword() {
+      let length = document.getElementById("length").value;
+      let includeUpper = document.getElementById("uppercase").checked;
+      let includeLower = document.getElementById("lowercase").checked;
+      let includeNumbers = document.getElementById("numbers").checked;
+      let includeSymbols = document.getElementById("symbols").checked;
+
+      let upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let lower = "abcdefghijklmnopqrstuvwxyz";
+      let numbers = "0123456789";
+      let symbols = "!@#$%^&*()_+[]{}|;:,.<>?";
+
+      let chars = "";
+      if (includeUpper) chars += upper;
+      if (includeLower) chars += lower;
+      if (includeNumbers) chars += numbers;
+      if (includeSymbols) chars += symbols;
+
+      if (chars === "") {
+        document.getElementById("result").innerText = "⚠️ Please select at least one option!";
+        return;
+      }
+
+      let password = "";
+      for (let i = 0; i < length; i++) {
+        let randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+      }
+
+      let resultElement = document.getElementById("result");
+      resultElement.innerText = password;
+      resultElement.style.animation = "none";
+      resultElement.offsetHeight; // re-trigger animation
+      resultElement.style.animation = "fadeResult 0.5s ease";
+    }
+
+    function copyPassword() {
+      let password = document.getElementById("result").innerText;
+      if (password && password !== "Your password will appear here..." && !password.startsWith("⚠️")) {
+        navigator.clipboard.writeText(password);
+        alert("✅ Password copied to clipboard!");
+      }
+    }
+  </script>
+</body>
+</html>
